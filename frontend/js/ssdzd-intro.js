@@ -198,7 +198,7 @@ globalThis.SSDZD = (() => {
     let stop; const done = new Promise(ok => {
       const finish = () => { if (!live) return; live = false; seen.disconnect(); removeEventListener('keydown', key, true); canvas.remove(); hush?.(); ok(); };
       const skip = () => { if (still) return finish(); if (!skipped && t0 !== null) { skipped = true; hush?.(); const now = performance.now() / 1000; if (now - t0 < END) t0 = now - END; } };
-      const key = e => { if (['Enter', ' ', 'Escape'].includes(e.key) && !mount) { e.preventDefault(); e.stopPropagation(); skip(); } };
+      const key = e => { if (mount) return; e.stopPropagation(); /* the game behind the intro must not hear keys */ if (['Enter', ' ', 'Escape'].includes(e.key)) { e.preventDefault(); skip(); } };
       const frame = ms => { if (!live) return; const now = ms / 1000; t0 ??= now; const t = Math.max(0, now - t0); if (still) { draw(canvas, END, look); if (t > 1.4) return finish(); } else { if (t >= TOTAL) return finish(); draw(canvas, t, look); } requestAnimationFrame(frame); };
       canvas.addEventListener('click', skip); addEventListener('keydown', key, true); requestAnimationFrame(frame); stop = finish;
     });
