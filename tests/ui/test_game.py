@@ -102,6 +102,29 @@ class TestGameActions:
         expect(active_game_page.locator("#result-controls")).to_be_visible()
 
 
+class TestIntro:
+    """Tests for the opening ssdzd intro."""
+
+    def test_intro_holds_game_keys_until_it_ends(self, page: Page, server, base_url):
+        """Test that shortcuts can't reach the covered table, and work afterwards."""
+        from tests.ui.conftest import ANY_POST_BET_CONTROLS
+
+        page.add_init_script("localStorage.setItem('bjt-onboarded', '1')")
+        page.goto(base_url)
+        intro = page.locator("canvas[aria-label='ssdzd']")
+        expect(intro).to_be_visible()
+
+        page.keyboard.press("b")
+        page.wait_for_timeout(500)
+        expect(intro).to_be_visible()
+        expect(page.locator("#betting-controls")).to_be_visible()
+
+        page.keyboard.press("Escape")
+        expect(intro).to_have_count(0)
+        page.keyboard.press("b")
+        page.wait_for_selector(ANY_POST_BET_CONTROLS, timeout=5000)
+
+
 class TestKeyboardShortcuts:
     """Tests for keyboard shortcuts."""
 

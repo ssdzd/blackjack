@@ -13,6 +13,11 @@
     <link rel="stylesheet" href="/css/effects.css">
 </head>
 <body>
+    <!-- Studio intro, once per tab. A tap, Enter, Space or Escape skips it. -->
+    <script src="/js/ssdzd-intro.js"></script>
+    <script>
+      try { if (!sessionStorage.ssdzdIntro) { sessionStorage.ssdzdIntro = 1; SSDZD.intro({ skin: 'noir', sound: true }); } } catch { /* storage is blocked: go straight to the game */ }
+    </script>
     <div id="app">
         <header>
             <h1>Blackjack Card Counting Trainer</h1>
